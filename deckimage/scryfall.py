@@ -63,7 +63,6 @@ class Client:
         self.requests_made = 0
         self.cache_hits = 0
 
-    # ---------- baixo nível ----------
     def _wait_turn(self):
         with self._lock:
             delta = time.monotonic() - self._last
@@ -107,7 +106,6 @@ class Client:
         data = json.dumps(payload).encode() if payload is not None else None
         return json.loads(self._request(url, data=data))
 
-    # ---------- cartas ----------
     def collection(self, identifiers: list[dict]) -> tuple[list[dict], list[dict]]:
         """Busca em lote. Devolve (cartas_encontradas, identificadores_nao_encontrados)."""
         found, missing = [], []
@@ -149,7 +147,6 @@ class Client:
             self.log(f"  não encontrada: {name} ({e})")
             return None
 
-    # ---------- imagens ----------
     def image(self, url: str) -> Path:
         """Baixa (ou reaproveita do cache) a imagem original, sem modificá-la."""
         ext = Path(urllib.parse.urlparse(url).path).suffix or ".jpg"
