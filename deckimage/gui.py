@@ -20,7 +20,7 @@ from PIL import Image, ImageTk
 from .build import DECK_RULES, DEFAULT_SIZE, FORMATS, SIZES, Cancelled, Issue, Result, downloads_dir, filename_from_title, run
 from .decklist import count_cards, parse_lines
 
-# ---------- paleta (mesma família de cores da imagem gerada) ----------
+# Paleta: mesma família de cores da imagem gerada.
 BG, PANEL, FIELD, LINE, HOVER = "#131316", "#1c1c21", "#25252c", "#3a3a44", "#30303a"
 FG, MUTED, GOLD, GOLD_HI, INK = "#ececec", "#a0a0ad", "#e6b43c", "#f2c55a", "#17171a"
 RED, GREEN = "#ef6f6f", "#6cc48a"
@@ -106,7 +106,6 @@ class App:
         self.title_entry.focus_set()
         root.after(100, self.poll)
 
-    # ---------- estilo ----------
     def _style(self):
         s, F = ttk.Style(self.root), self.sans
         s.theme_use("clam")
@@ -153,7 +152,6 @@ class App:
         self.root.option_add("*TCombobox*Listbox.selectForeground", INK)
         self.root.option_add("*TCombobox*Listbox.font", (F, 12))
 
-    # ---------- montagem ----------
     def _build(self):
         root, F = self.root, self.sans
         hdr = ttk.Frame(root, padding=(20, 14, 20, 6))
@@ -169,7 +167,6 @@ class App:
         self.body = body = ttk.Frame(root, padding=(20, 6))
         body.pack(fill="both", expand=True)
 
-        # ----- coluna esquerda
         self.left = left = ttk.Frame(body)
         left.columnconfigure(0, weight=1, uniform="l")
         left.columnconfigure(1, weight=1, uniform="l")
@@ -220,7 +217,6 @@ class App:
             tk.Label(self.legend, text=f" {txt} ", bg=bg, fg=fg, font=(F, 9)).pack(side="left", padx=(0, 8))
         ttk.Label(self.legend, text="linhas marcadas na lista", style="Muted.TLabel").pack(side="left")
 
-        # ----- coluna direita: Resultado
         self.right = right = tk.Frame(body, bg=PANEL, highlightthickness=1, highlightbackground=LINE, width=380)
         right.pack_propagate(False)
         rh = ttk.Frame(right, style="P.TFrame", padding=(14, 10, 14, 6))
@@ -237,7 +233,6 @@ class App:
         self.log_txt.tag_configure("warn", foreground="#ffd877")
         self.log_txt.tag_configure("bad", foreground="#ff9a9a")
 
-        # ----- rodapé
         pr = ttk.Frame(foot)
         pr.pack(fill="x", pady=(0, 10))
         self.status = ttk.Label(pr, foreground=MUTED)
@@ -334,7 +329,6 @@ class App:
             self.root.bind_all(seq, lambda e: (self.go_or_cancel() if not self.running else None, "break")[1])
         self.root.bind("<Configure>", self._on_resize)
 
-    # ---------- layout responsivo ----------
     def _on_resize(self, event):
         if event.widget is not self.root:
             return
@@ -383,7 +377,6 @@ class App:
         self.log_btn.configure(text="Ver resumo" if self.log_view else "Ver log")
         self._pack_right()
 
-    # ---------- listas ----------
     def paste(self, t: tk.Text):
         try:
             clip = self.root.clipboard_get()
@@ -462,7 +455,6 @@ class App:
         v = self.fmt_var.get()
         return None if v == NO_FILTER else v
 
-    # ---------- título e pasta ----------
     def update_where(self):
         if self._title_error and self.title_var.get().strip():
             self._title_error = False
@@ -491,7 +483,6 @@ class App:
         self.status.configure(text="Falta o título para gerar.", foreground=RED)
         self.title_entry.focus_set()
 
-    # ---------- painel Resultado ----------
     def _clear_info(self, log_link: bool = False):
         for w in self.info.winfo_children():
             w.destroy()
@@ -639,7 +630,6 @@ class App:
         self.log_txt.see("end")
         self.log_txt.configure(state="disabled")
 
-    # ---------- geração ----------
     def set_running(self, running: bool):
         self.running = running
         state = "disabled" if running else "normal"

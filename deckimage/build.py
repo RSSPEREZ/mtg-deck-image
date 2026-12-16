@@ -56,7 +56,7 @@ class Resolved:
 @dataclass
 class Issue:
     """Carta com algo a avisar: corrigida por aproximação, fora do formato ou não encontrada."""
-    name: str          # nome na lista
+    name: str
     detail: str        # ex.: "Goblin Matron", "banida", "não legal"
     qty: int
     lines: list[tuple[str, int]] = field(default_factory=list)
@@ -120,7 +120,6 @@ def downloads_dir() -> Path:
     return d
 
 
-# ---------- resolução ----------
 def resolve(client: Client, entries: list[Entry], fmt: str | None = None,
             corrected: list[Issue] | None = None) -> list[Resolved]:
     """`corrected`, se passado, recebe as cartas achadas por aproximação (antes de juntar repetidas)."""
@@ -220,7 +219,6 @@ def fetch_images(client: Client, items: list[Resolved], progress=None, cancel: t
             progress(i, total, r.card["name"] if r.card else r.entry.name)
 
 
-# ---------- layout ----------
 # Rótulo (como aparece na janela) -> (largura, altura); None = "Original" (largura pelas colunas, altura livre).
 SIZES: list[tuple[str, tuple[int, int] | None]] = [
     ("1920 × 1080 — Full HD (padrão)", (1920, 1080)),
@@ -445,7 +443,6 @@ def plan_layout(n_main: int, n_side: int, size: tuple[int, int] | None = DEFAULT
                   title_box, head_boxes, card_boxes, label_boxes, footer_lines, warnings)
 
 
-# ---------- composição ----------
 def _font(size: int, bold=False):
     names = (
         ["DejaVuSans-Bold.ttf", "arialbd.ttf", "LiberationSans-Bold.ttf"]
